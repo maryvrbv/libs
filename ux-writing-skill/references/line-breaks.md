@@ -19,7 +19,7 @@ python3 ~/.claude/skills/ux-writing/scripts/nbsp.py --show "..."   # shows each 
 | Names that shouldn't split | Face⍽ID, Apple⍽Pay |
 | A dash and the word before it | risk⍽– so |
 | Articles and one- or two-letter words with the next word | the⍽bank, to⍽invest |
-| The last two words, when both are short | your⍽bank |
+| The last two words, or three when they're very short | your⍽bank, transfers⍽a⍽day |
 
 ## Limits
 

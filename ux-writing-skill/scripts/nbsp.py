@@ -21,7 +21,7 @@ ALWAYS = [
     r"\b(?:Apple|Google|Samsung)( )(?=Pay\b)",
     r"\S( )(?=[–—] )",
 ]
-SHORT = r"(?<![\w'’-])(?:the|and|for|a|an|I|of|to|in|on|at|by|or|as|is|if|we|my|no)( )(?=\S)"
+SHORT = r"(?<![\w'’-])(?:the|and|for|up|a|an|I|of|to|in|on|at|by|or|as|is|if|we|my|no)( )(?=\S)"
 
 
 def piece(s, i):
@@ -46,6 +46,11 @@ def line(s):
     body = s.rstrip()
     i = max(body.rfind(" "), body.rfind(NB))
     if i > 0 and body[i] == " " and piece(body, i) <= MAX:
+        s = join(s, i)
+    # "a day." alone on a line still looks lonely: hold on to one more word.
+    body = s.rstrip()
+    i = body.rfind(" ")
+    if i > 0 and len(body) - i - 1 < 8 and piece(body, i) <= MAX:
         s = join(s, i)
     for m in re.finditer(SHORT, s, re.I):
         i = m.start(1)
