@@ -21,6 +21,7 @@ ALWAYS = [
     r"\b(?:Apple|Google|Samsung)( )(?=Pay\b)",
     r"\S( )(?=[–—] )",
 ]
+ABBR = re.compile(r"^(?:e\.g|i\.e|vs|approx|no|Mr|Ms|Mrs|Dr|St|(?:[A-Z]\.)*[A-Z])\.$", re.I)
 SHORT = r"(?<![\w'’-])(?:the|and|for|up|a|an|I|of|to|in|on|at|by|or|as|is|if|we|my|no)( )(?=\S)"
 
 
@@ -59,13 +60,24 @@ def line(s):
     return s
 
 
-def fix(text):
+def split_sentences(text):
+    """Start each sentence on a new line. Leaves "e.g. X", "vs. X" and "U.S. X" alone."""
+    def cut(m):
+        word = text[:m.start()].split()[-1]
+        return m.group(0) if ABBR.search(word) else "\n"
+    return re.sub(r"(?<=[.!?])[ \u00a0]+(?=[A-Z0-9{%“\"])", cut, text)
+
+
+def fix(text, sentences=False):
+    if sentences and not re.search(r"[\u0600-\u06ff]", text):
+        text = split_sentences(text)
     return "\n".join(line(x) for x in text.split("\n"))
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     show = "--show" in args
-    args = [a for a in args if a != "--show"]
-    out = fix(" ".join(args) if args else sys.stdin.read().rstrip("\n"))
+    sentences = "--sentences" in args
+    args = [a for a in args if a not in ("--show", "--sentences")]
+    out = fix(" ".join(args) if args else sys.stdin.read().rstrip("\n"), sentences)
     print(out.replace(NB, "⍽") if show else out)

@@ -21,12 +21,30 @@ python3 ~/.claude/skills/ux-writing/scripts/nbsp.py --show "..."   # shows each 
 | Articles and one- or two-letter words with the next word | the⍽bank, to⍽invest |
 | The last two words, or three when they're very short | your⍽bank, transfers⍽a⍽day |
 
+## Start each sentence on a new line
+
+Also called semantic line breaks: a line ends where a thought ends, not where the space ran out.
+
+| Before | After |
+|---|---|
+| This is First Abu Dhabi Bank’s limit. You can<br>make several transfers a day | This is First Abu Dhabi Bank’s limit.<br>You can make several transfers a day |
+
+```bash
+python3 ~/.claude/skills/ux-writing/scripts/nbsp.py --sentences "This is the bank’s limit. The daily limit is AED 5,000"
+```
+
+- **Use it for** short text of two or three sentences in a bottom sheet, dialog, empty state or result screen, above all when it's centred.
+- **Don't use it for** long paragraphs, legal text, notifications, or lists and rows with little height.
+- **The break goes only between sentences.** Inside a sentence, non-breaking spaces do the work. Don't glue a whole sentence together: it would overflow on a narrow screen.
+- **It's a real line break (`\n`) in the string.** Keep the period before it, and none at the very end. Tell the person that developers and Crowdin need the same break.
+- **Check the height.** The text can grow by a line. If a sentence leaves one or two words on its second line, first join the phrase they belong to by hand (up to about 30 characters): "allows / up to AED 15,000 per transfer", not "allows up to AED 15,000 / per transfer". If that doesn't help, shorten the sentence.
+
 ## Limits
 
 - **Texts of three words or fewer** (most buttons and labels) get only the number, date and name joins.
 - **Joined pieces stay within 22 characters,** so they don't overflow on narrow screens or with large system text. Numbers and names are always joined.
 - **English only.** Arabic text is returned unchanged.
-- **Don't add manual line breaks** to fix wrapping. They break on other screen sizes.
+- **Don't add line breaks inside a sentence** to fix wrapping. They look wrong on other screen sizes. Between sentences they're fine, see above.
 - **It can't guarantee every line.** Look at the text at the real width and at a large text size.
 
 ## In the answer

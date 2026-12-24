@@ -15,7 +15,7 @@ Write clear, concise, user-centered interface copy (UX text/microcopy) for digit
 
 - **CUSP work** (anything in `cusp-agentic-system`, `artesia-*`, `delivery-specs`, or CUSP screens in Figma): read `references/cusp.md`. Its rules win over this file.
 - **No period at the end of a text,** even when it has two sentences: "This is the bank’s limit. You can make several transfers a day". Keep the periods between sentences. This wins over the examples below.
-- **Before giving final English copy:** read `references/line-breaks.md` and run `scripts/nbsp.py` on it, so no article, number or last word is left hanging.
+- **Before giving final English copy:** read `references/line-breaks.md` and run `scripts/nbsp.py` on it, so no article, number or last word is left hanging. For short text in sheets, dialogs and empty states add `--sentences`: each sentence starts on a new line.
 
 ## When to Use This Skill
 
